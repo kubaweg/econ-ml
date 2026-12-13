@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "econ-pdf": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-pdf",
+        "--stdio",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/Macroeconomics - Mankiw [9th ed].pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/The Elements of Statistical Learning.pdf"
+      ]
+    }
+  }
+}
