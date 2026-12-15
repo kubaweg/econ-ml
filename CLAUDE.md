@@ -55,22 +55,29 @@ Katalogi zakładaj dopiero, gdy zaczynamy dany temat, nie na zapas.
 
 Katalog `sources/` jest w `.gitignore`, więc istnieje tylko w głównym katalogu repo, a w worktree go nie ma. PDF-ów nie commituj.
 
-| Plik | Do czego | Strona PDF |
-|---|---|---|
-| `Macroeconomics - Mankiw [9th ed].pdf` | makroekonomia | drukowana + 39 |
-| `The Elements of Statistical Learning.pdf` | statystyka, uczenie maszynowe | drukowana + 19 |
+| Plik | Skrót w PLAN.md | Do czego | Strona PDF |
+|---|---|---|---|
+| `Macroeconomics - Mankiw [9th ed].pdf` | Mankiw | makroekonomia | drukowana + 39 |
+| `The Elements of Statistical Learning.pdf` | *The Elements of Statistical Learning* | statystyka, uczenie maszynowe | drukowana + 19 |
+| `Microeconomics - Varian [8th ed].pdf` | Varian | mikroekonomia: wybór konsumenta, popyt, wartość bieżąca, równowaga ogólna | drukowana + 26 |
+| `Regression - Linear Models in Statistics.pdf` | Bingham i Fry | regresja liniowa, MLE, rozkład normalny dwu- i wielowymiarowy | zmienna, od + 10 do + 15 |
+| `Understanding Markov Chains.pdf` | Privault | łańcuchy Markowa, podstawy rachunku prawdopodobieństwa | zmienna, od + 9 do + 16 |
+| `Deep Learning Foundations and Concepts.pdf` | Bishop, *Deep Learning* | prawdopodobieństwo, MLE, gradient, autodiff, Monte Carlo, sieci neuronowe | zmienna, od + 15 do + 20 |
+| `Pattern Recognition and Machine Learning.pdf` | Bishop, *PRML* | metody bayesowskie, modele liniowe, uczenie maszynowe | drukowana + 20 |
+| `skrypt AM I.pdf` | skrypt AM I | analiza jednej zmiennej: ciągi, szeregi, liczby zespolone, pochodne, metoda Newtona | drukowana + 6 |
+| `skrypt AM II.pdf` | skrypt AM II | analiza wielu zmiennych: różniczka, punkt stały Banacha, mnożniki Lagrange'a, miara i całka | drukowana + 4 |
 
 - **Wspólne oglądanie i zaznaczanie:** skill `pdf-viewer:view-pdf`, ale z narzędziami serwera `econ-pdf` z [.mcp.json](.mcp.json) (`mcp__econ-pdf__display_pdf`, `mcp__econ-pdf__interact`). Serwer z samej wtyczki (`mcp__plugin_pdf-viewer_pdf__*`) nie otwiera lokalnych plików w Windows: błędnie czyta adresy `file:///C:/...` i zwraca `Local file not in allowed list` (stan na wersję 2.0.4).
 - **Nowy PDF:** dopisz pełną ścieżkę pliku do `args` w `.mcp.json` i dodaj wiersz do tabeli. Podanie samego katalogu `sources/` nie działa przez ten sam błąd. Zmiana działa od nowej sesji.
 - **Nie używaj `save_as`:** może tylko nadpisać oryginał książki, zapis kopii jest odrzucany. Adnotacje użytkownik zapisuje, pobierając kopię z paska narzędzi przeglądarki PDF.
-- **Samo czytanie:** oba pliki mają warstwę tekstową. Narzędzie Read wymaga `pdftoppm`, którego tu nie ma, więc w Git Bash użyj `pdftotext` (ścieżka w postaci `C:/...`, bo z `/c/...` plik Mankiwa się nie otwiera):
+- **Samo czytanie:** wszystkie pliki mają warstwę tekstową. Narzędzie Read wymaga `pdftoppm`, którego tu nie ma, więc w Git Bash użyj `pdftotext` (ścieżka w postaci `C:/...`, bo z `/c/...` plik Mankiwa się nie otwiera):
 
   ```bash
   pdftotext -f 62 -l 64 -layout "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/The Elements of Statistical Learning.pdf" -
   ```
 
 - Wzory i wykresy wychodzą z `pdftotext` zniekształcone. Nie odtwarzaj ich na ślepo.
-- Powołując się na książkę, podawaj rozdział i stronę drukowaną.
+- Powołując się na książkę, podawaj rozdział i numer strony w pliku PDF, nie numer wydrukowany na stronie. Przy przesunięciu „zmienna” nie licz go z tabeli, tylko znajdź nagłówek rozdziału w tekście z `pdftotext` (strony oddziela znak `\f`).
 
 ## Środowisko
 

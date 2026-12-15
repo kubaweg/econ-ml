@@ -7,7 +7,14 @@
         "@modelcontextprotocol/server-pdf",
         "--stdio",
         "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/Macroeconomics - Mankiw [9th ed].pdf",
-        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/The Elements of Statistical Learning.pdf"
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/The Elements of Statistical Learning.pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/Microeconomics - Varian [8th ed].pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/Regression - Linear Models in Statistics.pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/Understanding Markov Chains.pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/Deep Learning Foundations and Concepts.pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/Pattern Recognition and Machine Learning.pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/skrypt AM I.pdf",
+        "C:/Users/natal/Desktop/Codes/python/econ-ml/sources/skrypt AM II.pdf"
       ]
     }
   }
