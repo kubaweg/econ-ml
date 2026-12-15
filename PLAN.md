@@ -27,7 +27,8 @@ Kiedy zaczniemy przerabiać kurs, chciałbym robić to razem z Tobą. Będziesz 
 
 0. Przygotowanie [CLAUDE.md](Claude.md) z opisem trybu naszej pracy.
 1. [Kurs 1: Python Programming](#kurs-1-python-programming-styczeń-2027), styczeń 2027.
-2. ...
+2. [Kurs 2: A First Course in Quantitative Economics](#kurs-2-a-first-course-in-quantitative-economics-luty-wrzesień-2027), luty-wrzesień 2027.
+3. ...
 
 ## Kurs 1: Python Programming (styczeń 2027)
 
@@ -100,3 +101,147 @@ Dodajemy je przez `uv add` dopiero przy temacie, który ich wymaga:
 - wszystkie 24 tematy mają plik TOPIC ze skrótem dyskusji i notatnik, który wykonuje się od początku do końca,
 - potrafisz bez podglądania zasymulować prosty proces losowy w NumPy, przyspieszyć go w Numbie i narysować wynik,
 - potrafisz uzasadnić wybór między NumPy, Numbą i JAX-em dla konkretnego zadania.
+
+## Kurs 2: A First Course in Quantitative Economics (luty-wrzesień 2027)
+
+53 tematy w 8 miesięcy, w kolejności z kursu: 10 w lutym, potem 7, 7, 6, 6, 6, 6 i 5 we wrześniu. To średnio 6,6 tematu na miesiąc, szybciej na początku i wolniej w drugiej połowie, gdzie artykuły są dłuższe i bardziej matematyczne. Granice miesięcy w większości pokrywają się z działami kursu. Końcowe strony techniczne (Troubleshooting, References, Execution Statistics) pomijamy. Spis treści sprawdzony 15 grudnia 2026.
+
+Tryby pracy jak w kursie 1. Odnośniki do książek z `sources/` podają rozdział i stronę drukowaną; przy tematach bez odnośnika w naszych PDF-ach nie ma pasującego rozdziału.
+
+### Luty 2027
+
+Dane ekonomiczne i rozkłady prawdopodobieństwa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 1. [About These Lectures](https://intro.quantecon.org/about.html) | szybko | Przejrzeć. |
+| 2. [Long-Run Growth](https://intro.quantecon.org/long_run_growth.html) | szybko | PKB per capita (GDP per capita) w długim okresie, skala logarytmiczna, porównania regionów. |
+| 3. [Business Cycles](https://intro.quantecon.org/business_cycle.html) | szybko | Wzrost PKB, bezrobocie, synchronizacja cykli między krajami, wskaźniki wyprzedzające (leading indicators). Mankiw, rozdz. 10.1, s. 282. |
+| 4. [Price Level Histories](https://intro.quantecon.org/inflation_history.html) | normalnie | Cztery stulecia cen i cztery wielkie inflacje: jak się zaczęły i jak je zatrzymano. Tło dla działu o pieniądzu w czerwcu. Mankiw, rozdz. 5, s. 105. |
+| 5. [Income and Wealth Inequality](https://intro.quantecon.org/inequality.html) | normalnie | Krzywa Lorenza (Lorenz curve), współczynnik Giniego, udziały najbogatszych (top shares); 3 ćwiczenia. |
+| 6. [Probability Distributions](https://intro.quantecon.org/prob_dist.html) | normalnie | Przypomnieć rozkłady dyskretne i ciągłe, gęstość a dystrybuanta (CDF), wartość oczekiwana i wariancja. |
+| 7. [Observed Distributions](https://intro.quantecon.org/observed_distributions.html) | szybko | Momenty i kwantyle z próby, histogram i estymator jądrowy gęstości (KDE). |
+| 8. [Fitting Distributions to Data](https://intro.quantecon.org/fitting_distributions.html) | normalnie | Metoda momentów (method of moments), wykres Q-Q, statystyka Kołmogorowa-Smirnowa; kiedy rozkład normalny zawodzi. |
+| 9. [Bivariate Distributions](https://intro.quantecon.org/bivariate_dist.html) | normalnie | Niezależność, kowariancja a korelacja, dwuwymiarowy rozkład normalny; regresja jako średnia warunkowa (conditional mean). |
+| 10. [LLN and CLT](https://intro.quantecon.org/lln_clt_intro.html) | głębiej | Prawo wielkich liczb (LLN) i centralne twierdzenie graniczne (CLT): założenia, symulacje i przykład, w którym LLN przestaje działać. |
+
+### Marzec 2027
+
+Grube ogony, estymacja i podstawy algebry liniowej.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 11. [Heavy-Tailed Distributions](https://intro.quantecon.org/heavy_tails.html) | głębiej | Rozkład Pareto, grube ogony (heavy tails) w danych przekrojowych i dlaczego psują LLN; 5 ćwiczeń. |
+| 12. [Simple Linear Regression Model](https://intro.quantecon.org/simple_linear_regression.html) | normalnie | Metoda najmniejszych kwadratów (least squares) wyprowadzona od zera: minimalizacja sumy kwadratów błędów. *The Elements of Statistical Learning*, rozdz. 3.2, s. 44. |
+| 13. [Maximum Likelihood Estimation](https://intro.quantecon.org/mle_intro.html) | głębiej | Funkcja wiarygodności (likelihood), zgodność estymatora (consistency), MLE a metoda momentów, MLE liczone numerycznie. *The Elements of Statistical Learning*, rozdz. 8.2.2, s. 265. |
+| 14. [Estimating Wealth Tax Revenue](https://intro.quantecon.org/wealth_tax.html) | normalnie | Zastosowanie 11 i 13: wpływy z podatku majątkowego z ankiety i z modelu Pareto dla górnego ogona; jak bardzo wynik zależy od α. |
+| 15. [Introduction to Bayesian Methods](https://intro.quantecon.org/bayes_intro.html) | głębiej | Prawdopodobieństwo warunkowe, rozkład a priori i a posteriori (prior, posterior), aktualizacja sekwencyjna a jednorazowa, wycena pożyczki. *The Elements of Statistical Learning*, rozdz. 8.3, s. 267. |
+| 16. [Introduction to Supply and Demand](https://intro.quantecon.org/intro_supply_demand.html) | szybko | Nadwyżka konsumenta i producenta (consumer and producer surplus) jako całki pod krzywymi. |
+| 17. [Linear Equations and Matrix Algebra](https://intro.quantecon.org/linear_equations.html) | normalnie | Powtórka algebry liniowej: wektory, działania na macierzach, rozwiązywanie układów równań; równowaga na dwóch rynkach. |
+
+### Kwiecień 2027
+
+Wartość bieżąca i dynamika liniowa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 18. [Geometric Series for Elementary Economics](https://intro.quantecon.org/geom_series.html) | normalnie | Szereg geometryczny w mnożniku pieniężnym (money multiplier), mnożniku keynesowskim i wartości bieżącej. Mankiw, rozdz. 4.3, s. 93, i rozdz. 11.1, s. 313. |
+| 19. [Present Values](https://intro.quantecon.org/pv.html) | normalnie | Ciągi jako wektory, wartość bieżąca dywidend, bańki cenowe (bubbles); wybrać ćwiczenia z 8. |
+| 20. [Equalizing Difference Model](https://intro.quantecon.org/equalizing_difference.html) | normalnie | Premia płacowa za studia z warunku obojętności (indifference condition). |
+| 21. [Consumption Smoothing](https://intro.quantecon.org/cons_smooth.html) | głębiej | Model Friedmana-Halla: dlaczego konsumpcja jest gładsza niż dochód; równania różnicowe w zapisie macierzowym. Mankiw, rozdz. 16.4-16.5, s. 493-497. |
+| 22. [Tax Smoothing](https://intro.quantecon.org/tax_smooth.html) | normalnie | Model Barro: ta sama matematyka co w 21, więc skupić się na interpretacji. Pokrewny wątek: Mankiw, rozdz. 19.4, s. 566. |
+| 23. [Complex Numbers and Trigonometry](https://intro.quantecon.org/complex_and_trig.html) | szybko | Przypomnieć liczby zespolone i twierdzenie de Moivre'a; przydadzą się w 24, 25 i 42. |
+| 24. [Eigenvalues and Eigenvectors](https://intro.quantecon.org/eigen_I.html) | głębiej | Macierze jako przekształcenia, wartości i wektory własne (eigenvalues, eigenvectors), lemat o szeregu Neumanna (Neumann series lemma). Na tym stoi reszta kursu. |
+
+### Maj 2027
+
+Dynamika nieliniowa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 25. [Computing Square Roots](https://intro.quantecon.org/greek_square.html) | normalnie | Równania różnicowe drugiego rzędu i podprzestrzeń niezmiennicza (invariant subspace) na przykładzie starożytnego algorytmu. |
+| 26. [Dynamics in One Dimension](https://intro.quantecon.org/scalar_dynam.html) | głębiej | Stan ustalony (steady state), stabilność, diagram 45 stopni. Narzędzia do całego działu. |
+| 27. [The Solow-Swan Growth Model](https://intro.quantecon.org/solow.html) | głębiej | Akumulacja kapitału, stan ustalony, wersja w czasie ciągłym. Mankiw, rozdz. 8.1-8.2, s. 212-223. |
+| 28. [The Cobweb Model](https://intro.quantecon.org/cobweb.html) | szybko | Oczekiwania naiwne a adaptacyjne (adaptive expectations) i ich wpływ na stabilność cen. |
+| 29. [The Overlapping Generations Model](https://intro.quantecon.org/olg.html) | normalnie | Pokolenia nakładające się (OLG): podaż i popyt na kapitał, równowaga, preferencje CRRA. |
+| 30. [Fishery Management: Quotas and MSY](https://intro.quantecon.org/msy_fishery.html) | normalnie | Maksymalny trwały połów (maximum sustainable yield), losowość i ryzyko załamania populacji. |
+
+### Czerwiec 2027
+
+Pieniądz, inflacja i polityka fiskalna.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 31. [Racial Segregation](https://intro.quantecon.org/schelling.html) | szybko | Model Schellinga: łagodne preferencje jednostek, silny efekt zbiorowy. |
+| 32. [A Monetarist Theory of Price Levels](https://intro.quantecon.org/cagan_ree.html) | głębiej | Model Cagana z racjonalnymi oczekiwaniami (rational expectations): poziom cen jako wartość bieżąca przyszłej podaży pieniądza. Mankiw, rozdz. 5.1, s. 106, i rozdz. 5.4, s. 118. |
+| 33. [Monetarist Theory of Price Levels with Adaptive Expectations](https://intro.quantecon.org/cagan_adaptive.html) | normalnie | Ten sam model z oczekiwaniami adaptacyjnymi, zapisany macierzowo; porównać z 32. |
+| 34. [Money Financed Government Deficits and Price Levels](https://intro.quantecon.org/money_inflation.html) | głębiej | Senioraż (seigniorage), dwa stany stacjonarne i wybór równowagi. Mankiw, rozdz. 5.2, s. 113. |
+| 35. [Some Unpleasant Monetarist Arithmetic](https://intro.quantecon.org/unpleasant.html) | głębiej | Sargent i Wallace: operacja otwartego rynku dziś a inflacja jutro. |
+| 36. [Inflation Rate Laffer Curves](https://intro.quantecon.org/money_inflation_nonlinear.html) | normalnie | Krzywa Laffera dla inflacji i jej „śliska strona” (slippery side). |
+
+### Lipiec 2027
+
+Koniec działu o pieniądzu i początek dynamiki stochastycznej.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 37. [Laffer Curves with Adaptive Expectations](https://intro.quantecon.org/laffer_adaptive.html) | szybko | Temat 36 z oczekiwaniami adaptacyjnymi; zanotować tylko, co się zmienia. |
+| 38. [Inflation During the French Revolution](https://intro.quantecon.org/french_rev.html) | normalnie | Historia i dane: które z modeli 32-37 tłumaczą, co się wtedy działo. |
+| 39. [AR(1) Processes](https://intro.quantecon.org/ar1_processes.html) | głębiej | Proces autoregresyjny AR(1), stacjonarność i stabilność asymptotyczna, ergodyczność (ergodicity). |
+| 40. [Markov Chains: Basic Concepts](https://intro.quantecon.org/markov_chains_I.html) | głębiej | Macierz przejścia (transition matrix), symulacja, rozkład stacjonarny (stationary distribution). |
+| 41. [Markov Chains: Irreducibility and Ergodicity](https://intro.quantecon.org/markov_chains_II.html) | normalnie | Nieprzywiedlność (irreducibility) i ergodyczność: kiedy średnia w czasie równa się średniej z rozkładu. |
+| 42. [Univariate Time Series with Matrix Algebra](https://intro.quantecon.org/time_series_with_matrices.html) | normalnie | Model Samuelsona, momenty populacyjne, reprezentacja średniej ruchomej (moving average). Brak ćwiczeń, więc własny eksperyment. |
+
+### Sierpień 2027
+
+Symulacja, optymalizacja i macierze nieujemne.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 43. [Monte Carlo and Option Pricing](https://intro.quantecon.org/monte_carlo.html) | normalnie | Metoda Monte Carlo, wycena opcji europejskiej (European call option) przy neutralności wobec ryzyka. |
+| 44. [Commodity Prices](https://intro.quantecon.org/commod_price.html) | normalnie | Model magazynowania (competitive storage model): równowaga jako punkt stały funkcji cen. Brak ćwiczeń, więc własny eksperyment. |
+| 45. [Linear Programming](https://intro.quantecon.org/lp_intro.html) | głębiej | Programowanie liniowe, postać standardowa, rozwiązanie w SciPy, dualność (duality). |
+| 46. [Shortest Paths](https://intro.quantecon.org/short_path.html) | szybko | Najkrótsza ścieżka jako pierwsze zetknięcie z programowaniem dynamicznym: koszt dojścia do celu (cost-to-go). |
+| 47. [The Perron-Frobenius Theorem](https://intro.quantecon.org/eigen_II.html) | głębiej | Macierze nieujemne i twierdzenie Perrona-Frobeniusa: teoria pod łańcuchami Markowa (40-41) i tematami 48-51. |
+| 48. [Input-Output Models](https://intro.quantecon.org/input_output.html) | normalnie | Model przepływów międzygałęziowych (input-output), odwrotność Leontiefa (Leontief inverse), sieci sektorów. |
+
+### Wrzesień 2027
+
+Modele wielowymiarowe i równowaga rynkowa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 49. [A Lake Model of Employment](https://intro.quantecon.org/lake_model_intro.html) | normalnie | Przepływy między zatrudnieniem a bezrobociem, stopa bezrobocia w stanie ustalonym. Mankiw, rozdz. 7.1, s. 184. |
+| 50. [Networks](https://intro.quantecon.org/networks.html) | normalnie | Grafy, macierz sąsiedztwa (adjacency matrix), miary centralności (centrality). |
+| 51. [Measuring Mobility](https://intro.quantecon.org/mobility.html) | normalnie | Macierze mobilności, cztery miary mobilności i czego nie widzą; dane z USA. Długi artykuł, wybrać ćwiczenia z 6. |
+| 52. [Supply and Demand with Many Goods](https://intro.quantecon.org/supply_demand_multiple_goods.html) | głębiej | Od funkcji użyteczności do popytu; popyt Marshalla, Hicksa i Frischa. Najdłuższy artykuł kursu. |
+| 53. [Market Equilibrium with Heterogeneity](https://intro.quantecon.org/supply_demand_heterogeneity.html) | głębiej | Gospodarka wymiany z różnymi konsumentami, konsument reprezentatywny, wagi Negishiego i pierwsze twierdzenie ekonomii dobrobytu (first welfare theorem). |
+
+### Pakiety
+
+Większość potrzebnych pakietów dodamy już w kursie 1 (`pandas`, `wbgapi`, `yfinance`, `seaborn`, `sympy`, `numba`, `quantecon`, `networkx`). Nowe dochodzą przy tematach:
+
+| Temat | Pakiety |
+|---|---|
+| 3 | `pandas-datareader` |
+| 4 | `xlrd` |
+| 5 | `plotly` |
+| 11 | `statsmodels` |
+| 48 | `quantecon-book-networks==1.6` (artykuł przypina tę wersję) |
+
+- Wszystkie się instalują i importują na Pythonie 3.14 w Windows (sprawdzone 15 grudnia 2026).
+- `pandas-datareader` nie jest już rozwijany, więc pobieranie danych z FRED w temacie 3 może nie zadziałać. Wtedy pobierzemy plik CSV prosto z FRED i zaznaczymy zmianę w notatniku.
+- Tematy 3, 5, 7-9, 11, 13 i 44 pobierają bieżące dane przez `yfinance`, `wbgapi` albo z FRED, więc wyniki mogą się różnić od tych w artykule.
+
+### Gdy zabraknie czasu
+
+- Kurs 2 zaczyna się dopiero po skończeniu kursu 1. Jeśli styczeń się przedłuży, przesuwamy cały harmonogram, zamiast ściskać luty.
+- Najpierw skracamy 16, 28, 31, 37 i 46. Tematów 10, 13, 24, 26, 32 i 47 nie skracamy.
+- Punkty kontrolne: koniec marca przy temacie 17, koniec czerwca przy 36. Przy wyraźnym opóźnieniu ustalamy wspólnie, co skrócić albo przesunąć na październik.
+
+### Kurs uznajemy za skończony, gdy
+
+- wszystkie 53 tematy mają plik TOPIC ze skrótem dyskusji i notatnik, który wykonuje się od początku do końca,
+- potrafisz wyestymować parametry rozkładu metodą momentów i metodą największej wiarygodności i powiedzieć, czym różnią się wyniki,
+- potrafisz znaleźć stan ustalony prostego modelu dynamicznego (np. Solowa) i ocenić jego stabilność,
+- potrafisz wyjaśnić, czym są wartości własne macierzy przejścia łańcucha Markowa i co mówią o rozkładzie stacjonarnym.
