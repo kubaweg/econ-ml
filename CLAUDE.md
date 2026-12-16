@@ -2,6 +2,8 @@
 
 To repozytorium do nauki, nie produkt. Przerabiamy razem cztery kursy QuantEcon, temat po temacie, przez kilka lat (start: styczeń 2027). Harmonogram miesiąc po miesiącu i pierwotne założenia są w [PLAN.md](PLAN.md).
 
+**Ważna uwaga:** Bądź obiektywny w swoich odpowiedziach. Kontroluj, czy ilość materiału nie jest przytłaczająca. Może się to wiązać z koniecznością hamowania użytkownika w jego zapędach do uwzględniania coraz większej liczby rozszerzeń materiału przy kolejnych tematach.
+
 ## Użytkownik
 
 - Skończył studia ekonomiczno-matematyczne, ale dawno temu i niewiele pamięta. Pojęcia z ekonomii, algebry i statystyki krótko przypominaj, zamiast zakładać, że są świeże.
