@@ -25,11 +25,20 @@ Kiedy zaczniemy przerabiać kurs, chciałbym robić to razem z Tobą. Będziesz 
 
 # Plan (ROADMAP):
 
-0. Przygotowanie [CLAUDE.md](Claude.md) z opisem trybu naszej pracy.
+0. Przygotowanie [CLAUDE.md](CLAUDE.md) z opisem trybu naszej pracy.
 1. [Kurs 1: Python Programming](#kurs-1-python-programming-styczeń-2027), styczeń 2027.
 2. [Kurs 2: A First Course in Quantitative Economics](#kurs-2-a-first-course-in-quantitative-economics-luty-wrzesień-2027), luty-wrzesień 2027.
 3. [Kurs 3: Intermediate Quantitative Economics with Python](#kurs-3-intermediate-quantitative-economics-with-python-październik-2027-wrzesień-2030), październik 2027-wrzesień 2030.
 4. [Kurs 4: Advanced Quantitative Economics with Python](#kurs-4-advanced-quantitative-economics-with-python-październik-2030-sierpień-2032), październik 2030-sierpień 2032.
+
+Uzupełnienia:
+
+- <https://aeturrell.github.io/coding-for-economists>
+- <https://github.com/wmutschl/Quantitative-Macroeconomics>
+- <https://matheusfacure.github.io/python-causality-handbook>
+- <https://lost-stats.github.io>
+
+Co świadomie zostawiliśmy poza planem: [out-of-scope.md](out-of-scope.md).
 
 ## Kurs 1: Python Programming (styczeń 2027)
 
