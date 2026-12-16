@@ -28,7 +28,8 @@ Kiedy zaczniemy przerabiać kurs, chciałbym robić to razem z Tobą. Będziesz 
 0. Przygotowanie [CLAUDE.md](Claude.md) z opisem trybu naszej pracy.
 1. [Kurs 1: Python Programming](#kurs-1-python-programming-styczeń-2027), styczeń 2027.
 2. [Kurs 2: A First Course in Quantitative Economics](#kurs-2-a-first-course-in-quantitative-economics-luty-wrzesień-2027), luty-wrzesień 2027.
-3. ...
+3. [Kurs 3: Intermediate Quantitative Economics with Python](#kurs-3-intermediate-quantitative-economics-with-python-październik-2027-wrzesień-2030), październik 2027-wrzesień 2030.
+4. ...
 
 ## Kurs 1: Python Programming (styczeń 2027)
 
@@ -245,3 +246,461 @@ Większość potrzebnych pakietów dodamy już w kursie 1 (`pandas`, `wbgapi`, `
 - potrafisz wyestymować parametry rozkładu metodą momentów i metodą największej wiarygodności i powiedzieć, czym różnią się wyniki,
 - potrafisz znaleźć stan ustalony prostego modelu dynamicznego (np. Solowa) i ocenić jego stabilność,
 - potrafisz wyjaśnić, czym są wartości własne macierzy przejścia łańcucha Markowa i co mówią o rozkładzie stacjonarnym.
+
+## Kurs 3: Intermediate Quantitative Economics with Python (październik 2027-wrzesień 2030)
+
+162 tematy w 36 miesięcy, w kolejności z kursu: średnio 4,5 tematu na miesiąc. Od 3 do 6 tematów w miesiącu, zależnie od objętości: działy z krótkimi artykułami z kodem (szukanie pracy, optymalne oszczędzanie, problem wahań dochodu) idą po 6, a działy teoretyczne z długimi artykułami (statystyka i informacja, geometria informacji, krzywa Phillipsa) po 3-4. Kurs urósł od czasu pierwotnego planu: ma 162 tematy, nie 161. Końcowe strony techniczne (Troubleshooting, References, Execution Statistics) pomijamy. Spis treści sprawdzony 15 grudnia 2026.
+
+Tryby pracy jak w kursie 1. Kilka tematów powtarza materiał z kursów 1 i 2; przy nich zaznaczam, z którym tematem porównać, i zwykle wystarcza tryb szybki. Odnośniki do książek z `sources/` podają rozdział i numer strony w pliku PDF (nie numer wydrukowany na stronie książki); przy tematach bez odnośnika w naszych PDF-ach nie ma pasującego rozdziału.
+
+### Październik 2027
+
+Narzędzia: algebra liniowa w praktyce.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 1. [Modeling COVID-19](https://python.quantecon.org/sir_model.html) | szybko | Model SEIR jako układ równań różniczkowych zwyczajnych (ODE) rozwiązywany numerycznie. |
+| 2. [Linear Algebra](https://python.quantecon.org/linear_algebra.html) | szybko | Powtórka tematów 17 i 24 z kursu 2; doczytać „Further topics”: szereg Neumanna, macierze dodatnio określone (positive definite), różniczkowanie form kwadratowych (skrypt AM II, rozdz. 2.5.5, PDF s. 54). |
+| 3. [QR Decomposition](https://python.quantecon.org/qr_decomp.html) | normalnie | Proces Grama-Schmidta, rozkład QR i liczenie wartości własnych algorytmem QR. *The Elements of Statistical Learning*, rozdz. 3.2.3 (QR w regresji), PDF s. 71-74; rzut ortogonalny: Bingham i Fry, rozdz. 3.6, PDF s. 99. |
+| 4. [Circulant Matrices](https://python.quantecon.org/eig_circulant.html) | normalnie | Macierze cyrkulacyjne (circulant matrices), macierze permutacji i dyskretna transformata Fouriera (DFT). Szeregi Fouriera: skrypt AM I, dodatek A, PDF s. 283. |
+| 5. [Singular Value Decomposition (SVD)](https://python.quantecon.org/svd_intro.html) | głębiej | Rozkład według wartości osobliwych, cztery podprzestrzenie fundamentalne, twierdzenie Eckarta-Younga, PCA. *The Elements of Statistical Learning*, rozdz. 14.5.1, PDF s. 553; Bishop, *PRML*, rozdz. 12.1, PDF s. 581; Bishop, *Deep Learning*, rozdz. 16.1, PDF s. 511. |
+| 6. [VARs and DMDs](https://python.quantecon.org/var_dmd.html) | normalnie | Wektorowa autoregresja (VAR) pierwszego rzędu i jej przybliżenie niskiego rzędu przez dynamiczny rozkład modów (DMD). Zastosowanie tematu 5. |
+
+### Listopad 2027
+
+Metoda Newtona i podstawy rachunku prawdopodobieństwa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 7. [Using Newton's Method to Solve Economic Models](https://python.quantecon.org/newton_method.html) | normalnie | Metoda Newtona dla punktu stałego i miejsca zerowego, wersja wielowymiarowa z JAX-em; równowaga na wielu rynkach. Metoda Newtona: skrypt AM I, rozdz. 6.A, PDF s. 158; twierdzenie Banacha o punkcie stałym: skrypt AM II, rozdz. 3.1, PDF s. 62. |
+| 8. [Elementary Probability with Matrices](https://python.quantecon.org/prob_matrix.html) | normalnie | Rozkłady łączne, brzegowe i warunkowe zapisane jako macierze; kopuły (copulas). Porządkuje to, co znamy z kursu 2. Privault, rozdz. 1.4-1.6, PDF s. 24-45. |
+| 9. [Some Probability Distributions](https://python.quantecon.org/stats_examples.html) | szybko | Katalog rozkładów; ciekawostka: rozkład Benforda (Newcomb-Benford). |
+| 10. [LLN and CLT](https://python.quantecon.org/lln_clt.html) | szybko | Powtórka tematu 10 z kursu 2; nowe są dowód LLN, wersja wielowymiarowa CLT i 2 ćwiczenia. |
+| 11. [Two Meanings of Probability](https://python.quantecon.org/prob_meaning.html) | normalnie | Prawdopodobieństwo częstościowe a bayesowskie (frequentist vs Bayesian) na jednym przykładzie; rozkład sprzężony (conjugate prior). Bishop, *Deep Learning*, rozdz. 2.6, PDF s. 74; Bishop, *PRML*, rozdz. 1.2.3, PDF s. 41. |
+| 12. [Multivariate Hypergeometric Distribution](https://python.quantecon.org/multi_hyper.html) | szybko | Losowanie bez zwracania i test, czy przydział grantów był losowy. |
+
+### Grudzień 2027
+
+Rozkład normalny wielowymiarowy, sieci neuronowe i ankiety.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 13. [Multivariate Normal Distribution](https://python.quantecon.org/multivariate_normal.html) | głębiej | Rozkłady warunkowe, rozkład Choleskiego, filtrowanie i prognozowanie, model czynnikowy (factor model), PCA. Najdłuższy artykuł tego działu, a podstawa filtra Kalmana z tematu 59. Bingham i Fry, rozdz. 4.3-4.5, PDF s. 118-133; Bishop, *PRML*, rozdz. 2.3.1-2.3.3 (rozkłady warunkowe i brzegowe), PDF s. 105-112; Bishop, *Deep Learning*, rozdz. 3.2, PDF s. 89. |
+| 14. [Fault Tree Uncertainties](https://python.quantecon.org/hoist_failure.html) | normalnie | Splot rozkładów (convolution) liczony przez dyskretyzację rozkładu log-normalnego; drzewo awarii. |
+| 15. [Introduction to Artificial Neural Networks](https://python.quantecon.org/back_prop.html) | normalnie | Sieć neuronowa jako złożenie funkcji, propagacja wsteczna (back propagation) jako reguła łańcuchowa; wraca temat 16 z kursu 1. Bishop, *Deep Learning*, rozdz. 8.1 (propagacja wsteczna), PDF s. 251; Bishop, *PRML*, rozdz. 5.3, PDF s. 261; *The Elements of Statistical Learning*, rozdz. 11.3-11.4, PDF s. 411-416. |
+| 16. [Randomized Response Surveys](https://python.quantecon.org/rand_resp.html) | normalnie | Metoda Warnera: jak zapytać o drażliwą rzecz i nadal oszacować odsetek. |
+| 17. [Expected Utilities of Random Responses](https://python.quantecon.org/util_rand_resp.html) | szybko | Ciąg dalszy 16: miary prywatności i projekt ankiety z punktu widzenia użyteczności respondenta. |
+
+### Styczeń 2028
+
+Wnioskowanie bayesowskie w praktyce i miary rozbieżności.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 18. [Non-Conjugate Priors](https://python.quantecon.org/bayes_nonconj.html) | głębiej | Gdy rozkład a posteriori nie ma wzoru: MCMC i wnioskowanie wariacyjne (variational inference) w NumPyro. Bishop, *Deep Learning*, rozdz. 14.2 (MCMC), PDF s. 455; Bishop, *PRML*, rozdz. 11.2, PDF s. 557, i rozdz. 10.1 (wnioskowanie wariacyjne), PDF s. 482; Privault, rozdz. 7.3, PDF s. 189. |
+| 19. [Posterior Distributions for AR(1) Parameters](https://python.quantecon.org/ar1_bayes.html) | normalnie | Estymacja bayesowska AR(1) w PyMC i NumPyro; jak warunek początkowy zmienia wynik. Bishop, *PRML*, rozdz. 3.3 (bayesowska regresja liniowa), PDF s. 172. |
+| 20. [Forecasting an AR(1) Process](https://python.quantecon.org/ar1_turningpts.html) | normalnie | Rozkład predykcyjny (predictive distribution) własności ścieżki, np. punktów zwrotnych, z uwzględnieniem niepewności parametrów. |
+| 21. [Statistical Divergence Measures](https://python.quantecon.org/divergence_measures.html) | głębiej | Entropia, entropia krzyżowa (cross-entropy), dywergencja Kullbacka-Leiblera, Jensena-Shannona i entropia Chernoffa. Język całego działu. Bishop, *Deep Learning*, rozdz. 2.5, PDF s. 66 (dywergencja KL: rozdz. 2.5.5, PDF s. 71); Bishop, *PRML*, rozdz. 1.6, PDF s. 68. |
+
+### Luty 2028
+
+Procesy ilorazu wiarygodności.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 22. [Likelihood Ratio Processes](https://python.quantecon.org/likelihood_ratio_process.html) | głębiej | Proces ilorazu wiarygodności (likelihood ratio process), jego dziwna własność (zbiega do zera, choć ma średnią 1) i test Neymana-Pearsona. Fundament tematów 23-38. |
+| 23. [Heterogeneous Beliefs and Financial Markets](https://python.quantecon.org/likelihood_ratio_process_2.html) | normalnie | Model Blume'a i Easleya: kto z inwestorów o różnych przekonaniach przetrwa na rynku. Długi, wybrać ćwiczenia z 7. |
+| 24. [Likelihood Processes For VAR Models](https://python.quantecon.org/likelihood_var.html) | normalnie | Iloraz wiarygodności dla modeli VAR i tempo dywergencji KL; zastosowanie do modelu Samuelsona. |
+| 25. [Mean of a Likelihood Ratio Process](https://python.quantecon.org/imp_sample.html) | normalnie | Losowanie ważone (importance sampling): jak policzyć średnią, której zwykła symulacja nie widzi. Bishop, *Deep Learning*, rozdz. 14.1.5, PDF s. 452; Bishop, *PRML*, rozdz. 11.1.4, PDF s. 552. |
+
+### Marzec 2028
+
+Sekwencyjne podejmowanie decyzji i uczenie bayesowskie.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 26. [A Problem that Stumped Milton Friedman](https://python.quantecon.org/wald_friedman.html) | głębiej | Test sekwencyjny Walda (sequential probability ratio test) a test Neymana-Pearsona; ile obserwacji wystarczy. Moment zatrzymania (stopping time): Privault, rozdz. 10.3, PDF s. 276. |
+| 27. [A Bayesian Formulation of Friedman and Wald's Problem](https://python.quantecon.org/wald_friedman_2.html) | normalnie | Ten sam problem jako programowanie dynamiczne (dynamic programming); pierwsze spotkanie z równaniem Bellmana w tym kursie. |
+| 28. [Exchangeability and Bayesian Updating](https://python.quantecon.org/exchangeable.html) | normalnie | Wymienność (exchangeability) a niezależność: kiedy przeszłe obserwacje uczą o przyszłych. |
+| 29. [Likelihood Ratio Processes and Bayesian Learning](https://python.quantecon.org/likelihood_bayes.html) | głębiej | Prawdopodobieństwo a posteriori jako funkcja ilorazu wiarygodności; martyngały (martingales). Łączy tematy 22 i 28. Privault, rozdz. 10.1-10.2, PDF s. 273-276. |
+
+### Kwiecień 2028
+
+Wartość informacji.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 30. [Blackwell's Theorem on Comparing Experiments](https://python.quantecon.org/blackwell_kihlstrom.html) | głębiej | Kiedy jeden eksperyment jest bardziej informatywny od drugiego: trzy równoważne kryteria i interpretacja Kihlstroma. |
+| 31. [Incentives for Information Transfer](https://python.quantecon.org/information_transfer.html) | normalnie | Planista i agent: kiedy opłaca się mówić prawdę i dlaczego lepsza informacja może zaszkodzić. Najdłuższy artykuł działu, wybrać ćwiczenia. Tło: asymetria informacji, Varian, rozdz. 37, PDF s. 745. |
+| 32. [Information and Market Equilibrium](https://python.quantecon.org/information_market_equilibrium.html) | normalnie | Ceny ujawniające informację (price revelation) i uczenie się z cen. |
+| 33. [Incorrect Models](https://python.quantecon.org/mix_model.html) | normalnie | Czego uczy się agent ze złym modelem: granicę wyznacza dywergencja KL. Mieszaniny rozkładów: Bishop, *PRML*, rozdz. 9.2, PDF s. 450. |
+
+### Maj 2028
+
+Uczenie się, przetrwanie na rynku i cena informacji.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 34. [Bayesian versus Frequentist Decision Rules](https://python.quantecon.org/navy_captain.html) | normalnie | Czy intuicja kapitana marynarki była słuszna: reguła bayesowska a częstościowa w problemie z tematu 26. |
+| 35. [Merging of Opinions: The Blackwell-Dubins Theorem](https://python.quantecon.org/merging_of_opinions.html) | normalnie | Kiedy różne przekonania początkowe zbiegają się pod wpływem danych, a kiedy nie (twierdzenie Kakutaniego). Martyngały: Privault, rozdz. 10.2, PDF s. 275. |
+| 36. [Survival and Long-Run Dynamics under Recursive Preferences](https://python.quantecon.org/survival_recursive_preferences.html) | normalnie | Temat 23 z preferencjami rekurencyjnymi (recursive preferences): przetrwać może też ten, kto się myli. Wybrać ćwiczenia z 8. |
+| 37. [The Design and Price of Information](https://python.quantecon.org/pricing_information.html) | normalnie | Sprzedawca informacji: jak zaprojektować i wycenić eksperyment dla kupujących różnego typu. |
+
+### Czerwiec 2028
+
+Koniec działu o informacji i początek geometrii informacji.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 38. [Market Diffusion with Two-Sided Learning](https://python.quantecon.org/market_diffusion.html) | normalnie | Dyfuzja nowego produktu, gdy uczą się obie strony rynku: najpierw za dużo eksperymentowania, potem za mało. |
+| 39. [Exponential Family and Maximum Entropy](https://python.quantecon.org/exponential_families.html) | głębiej | Rodzina wykładnicza (exponential family), dwa układy współrzędnych i zasada maksymalnej entropii. Podstawa tematów 40-48. Bishop, *PRML*, rozdz. 2.4, PDF s. 133; Bishop, *Deep Learning*, rozdz. 3.4, PDF s. 113. |
+| 40. [Information Projections](https://python.quantecon.org/information_projections.html) | głębiej | Rzuty informacyjne i „twierdzenie Pitagorasa” dla dywergencji KL; MLE jako rzut. Rzut ortogonalny i twierdzenie Pitagorasa w regresji: Bingham i Fry, rozdz. 3.6, PDF s. 99. |
+
+### Lipiec 2028
+
+Modele źle wyspecyfikowane i wybór momentów.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 41. [Approximation Errors in Time Series Models](https://python.quantecon.org/approximation_errors.html) | normalnie | Co traci źle wyspecyfikowana autoregresja; rozłożone opóźnienia (distributed lags) i wyrównanie sezonowe. |
+| 42. [Specification Tests](https://python.quantecon.org/specification_tests.html) | normalnie | Test Wu-Hausmana i test egzogeniczności Hansena-Sargenta: porównanie dwóch estymatorów. |
+| 43. [Which Moments to Match?](https://python.quantecon.org/gallant_tauchen.html) | normalnie | Efektywna metoda momentów (efficient method of moments) Gallanta i Tauchena: dlaczego dopasowywać funkcję score. |
+| 44. [Turbulence, Earnings Instability, and Indirect Inference](https://python.quantecon.org/turbulence_inference.html) | normalnie | Wnioskowanie pośrednie (indirect inference) na przykładzie niestabilności zarobków. |
+
+### Sierpień 2028
+
+Rzuty informacyjne w makroekonomii.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 45. [Matching a Ramsey Model to a Descriptive Model](https://python.quantecon.org/ramsey_projection.html) | normalnie | Model Ramseya rzutowany na prosty model opisowy faktów o wzroście; funkcja wiążąca (binding function). |
+| 46. [Hyperinflation and Information Projection](https://python.quantecon.org/info_projection.html) | normalnie | Model Cagana z tematu 32 kursu 2, tym razem od strony estymacji. |
+| 47. [Rational Inattention and Endogenous Information](https://python.quantecon.org/rational_inattention.html) | głębiej | Racjonalna nieuwaga (rational inattention): informacja ma koszt mierzony entropią. |
+| 48. [An Inattentive Permanent Income Consumer](https://python.quantecon.org/inattentive_permanent_income.html) | normalnie | Konsument z teorii dochodu permanentnego, który płaci za informację o własnym dochodzie. |
+
+### Wrzesień 2028
+
+Programowanie liniowe i pierwsze łańcuchy Markowa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 49. [Optimal Transport](https://python.quantecon.org/opt_transport.html) | normalnie | Problem transportowy jako program liniowy, problem dualny i pakiet POT. Powtórka tematu 45 z kursu 2. |
+| 50. [Von Neumann Growth Model (and a Generalization)](https://python.quantecon.org/von_neumann_model.html) | normalnie | Model wzrostu von Neumanna, dualność i interpretacja jako gra dwuosobowa o sumie zerowej. Brak ćwiczeń, więc własny eksperyment. |
+| 51. [Pareto Distributions and Aggregate Production Functions](https://python.quantecon.org/houthakker_aggregation.html) | normalnie | Agregacja Houthakkera: jak z rozkładu Pareto technologii powstaje funkcja Cobba-Douglasa. |
+| 52. [Finite Markov Chains](https://python.quantecon.org/finite_markov.html) | szybko | Porównać z tematami 40-41 kursu 2; nowa jest okresowość (aperiodicity) i liczenie wartości oczekiwanych. Privault, rozdz. 6.5 (okresowość), PDF s. 168. |
+| 53. [Inventory Dynamics](https://python.quantecon.org/inventory_dynamics.html) | szybko | Polityka zapasów (s, S) i jej rozkłady brzegowe. |
+
+### Październik 2028
+
+Liniowe modele przestrzeni stanów i dynamika rozkładów.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 54. [Linear State Space Models](https://python.quantecon.org/linear_models.html) | głębiej | Model przestrzeni stanów (state space model), momenty, stacjonarność, prognozowanie. Narzędzie do tematów 55-64 i działu LQ. Bishop, *PRML*, rozdz. 13.3, PDF s. 655. |
+| 55. [Samuelson Multiplier-Accelerator](https://python.quantecon.org/samuelson.html) | normalnie | Model z tematu 42 kursu 2, tym razem jako model przestrzeni stanów z szokami. |
+| 56. [The Acceleration Principle and the Nature of Business Cycles](https://python.quantecon.org/chow_business_cycles.html) | normalnie | Zasada akceleracji, autokowariancje i widmo (spectrum): skąd biorą się cykle. |
+| 57. [Kesten Processes and Firm Dynamics](https://python.quantecon.org/kesten_processes.html) | normalnie | Procesy Kestena generują grube ogony; prawo Gibrata dla wielkości firm. Powtórka tematu 11 z kursu 2. |
+| 58. [Wealth Distribution Dynamics](https://python.quantecon.org/wealth_dynamics.html) | normalnie | Symulacja rozkładu majątku, krzywa Lorenza i Gini z tematu 5 kursu 2. |
+
+### Listopad 2028
+
+Filtr Kalmana.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 59. [A First Look at the Kalman Filter](https://python.quantecon.org/kalman.html) | głębiej | Filtr Kalmana (Kalman filter) jako bayesowska aktualizacja rozkładu normalnego z tematu 13; zbieżność. Bishop, *PRML*, rozdz. 13.3.1, PDF s. 658. |
+| 60. [Another Look at the Kalman Filter](https://python.quantecon.org/kalman_2.html) | normalnie | Firma uczy się produktywności pracownika; reprezentacja innowacyjna (innovations representation). |
+| 61. [The Kalman Filter and Vector Autoregressions](https://python.quantecon.org/kalman_filter_var.html) | normalnie | Filtr Kalmana a proces Grama-Schmidta z tematu 3 i model VAR; faktoryzacja spektralna. Ukryte modele Markowa (hidden Markov models): Bishop, *PRML*, rozdz. 13.2, PDF s. 630. |
+| 62. [Vector Autoregressions for Subsets of Variables](https://python.quantecon.org/var_subsets.html) | normalnie | Co się dzieje z VAR-em, gdy pominiemy część zmiennych. |
+
+### Grudzień 2028
+
+Pomiary i start działu o szukaniu pracy.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 63. [Organization Capital](https://python.quantecon.org/organization_capital.html) | szybko | Informacja o pracownikach jako kapitał organizacyjny firmy. |
+| 64. [Two Models of Measurements and the Investment Accelerator](https://python.quantecon.org/measurement_models.html) | normalnie | Błędy pomiaru w statystyce publicznej: dwa modele urzędu statystycznego. |
+| 65. [Job Search I: The McCall Search Model](https://python.quantecon.org/mccall_model.html) | głębiej | Równanie Bellmana, iteracja funkcji wartości (value function iteration) i płaca rezerwacyjna (reservation wage). Najważniejsza metoda drugiej połowy kursu. Mankiw, rozdz. 7.2, PDF s. 226; dlaczego iteracja jest zbieżna: twierdzenie Banacha o punkcie stałym, skrypt AM II, rozdz. 3.1, PDF s. 62. |
+| 66. [Job Search II: Search and Separation](https://python.quantecon.org/mccall_model_with_separation.html) | normalnie | Model z utratą pracy; uproszczenie przez zmianę zmiennych. |
+| 67. [Job Search III: Search with Separation and Markov Wages](https://python.quantecon.org/mccall_model_with_sep_markov.html) | normalnie | Płace jako łańcuch Markowa; stopa bezrobocia z symulacji. |
+
+### Styczeń 2029
+
+Szukanie pracy: rozszerzenia.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 68. [Job Search IV: Fitted Value Function Iteration](https://python.quantecon.org/mccall_fitted_vfi.html) | normalnie | Iteracja funkcji wartości z interpolacją, gdy stan jest ciągły. |
+| 69. [Job Search V: Risk-Sensitive Preferences](https://python.quantecon.org/mccall_risk.html) | normalnie | Preferencje wrażliwe na ryzyko (risk-sensitive preferences) w modelu McCalla. |
+| 70. [Job Search VI: Persistent and Transitory Wage Shocks](https://python.quantecon.org/mccall_persist_trans.html) | szybko | Szoki trwałe i przejściowe; długość bezrobocia. |
+| 71. [Job Search VII: Modeling Career Choice](https://python.quantecon.org/career.html) | normalnie | Wybór zawodu i stanowiska: kiedy zmienić jedno, a kiedy oba. |
+| 72. [Job Search VIII: On-the-Job Search](https://python.quantecon.org/jv.html) | normalnie | Szukanie lepszej pracy w trakcie zatrudnienia a inwestycja w kapitał ludzki. |
+| 73. [Job Search IX: Search with Learning](https://python.quantecon.org/odu.html) | głębiej | Bezrobotny nie zna rozkładu płac i uczy się go po bayesowsku; łączy dział o szukaniu z działem o uczeniu się. |
+
+### Luty 2029
+
+Uczenie ze wzmocnieniem i optymalne oszczędzanie.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 74. [Inventory Management via Q-Learning](https://python.quantecon.org/inventory_q.html) | normalnie | Q-learning: to samo zadanie co programowanie dynamiczne, ale bez znajomości modelu. |
+| 75. [Risk-Sensitive Inventory Management via Q-Learning](https://python.quantecon.org/rs_inventory_q.html) | szybko | Temat 74 z preferencjami wrażliwymi na ryzyko. |
+| 76. [Job Search X: Search with Q-Learning](https://python.quantecon.org/mccall_q.html) | normalnie | Model McCalla rozwiązany Q-learningiem; porównać z wynikiem z tematu 65. |
+| 77. [Optimal Savings I: Cake Eating](https://python.quantecon.org/os.html) | głębiej | Problem jedzenia ciastka (cake eating): funkcja wartości, polityka optymalna i równanie Eulera (Euler equation). Mankiw, rozdz. 16.2, PDF s. 519; Varian, rozdz. 10, PDF s. 208. |
+| 78. [Optimal Savings II: Numerical Cake Eating](https://python.quantecon.org/os_numerical.html) | normalnie | Iteracja funkcji wartości dla 77 i porównanie z rozwiązaniem analitycznym. |
+| 79. [Optimal Savings III: Stochastic Returns](https://python.quantecon.org/os_stochastic.html) | normalnie | Losowe stopy zwrotu z oszczędności. |
+
+### Marzec 2029
+
+Metody rozwiązywania i problem wahań dochodu.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 80. [Optimal Savings IV: Time Iteration](https://python.quantecon.org/os_time_iter.html) | normalnie | Iteracja po czasie (time iteration) na równaniu Eulera zamiast na funkcji wartości. |
+| 81. [Optimal Savings V: The Endogenous Grid Method](https://python.quantecon.org/os_egm.html) | głębiej | Metoda siatki endogenicznej (endogenous grid method, EGM): dlaczego eliminuje szukanie pierwiastków. |
+| 82. [Optimal Savings VI: EGM with JAX](https://python.quantecon.org/os_egm_jax.html) | szybko | Temat 81 w JAX-ie; porównać czasy. |
+| 83. [The Income Fluctuation Problem I: Discretization and VFI](https://python.quantecon.org/ifp_discrete.html) | normalnie | Problem wahań dochodu (income fluctuation problem): oszczędzanie przy niepewnym dochodzie i ograniczeniu zadłużenia. |
+| 84. [The Income Fluctuation Problem II: Optimistic Policy Iteration](https://python.quantecon.org/ifp_opi.html) | normalnie | Optymistyczna iteracja polityki (optimistic policy iteration) a iteracja funkcji wartości. |
+| 85. [The Income Fluctuation Problem III: The Endogenous Grid Method](https://python.quantecon.org/ifp_egm.html) | normalnie | EGM dla problemu wahań dochodu, NumPy a JAX. |
+
+### Kwiecień 2029
+
+Koniec problemu wahań dochodu i sterowanie LQ.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 86. [The Income Fluctuation Problem IV: Transient Income Shocks](https://python.quantecon.org/ifp_egm_transient_shocks.html) | normalnie | Szoki przejściowe i nierówność majątkowa z symulacji. |
+| 87. [The Income Fluctuation Problem V: Stochastic Returns on Assets](https://python.quantecon.org/ifp_advanced.html) | normalnie | Losowe stopy zwrotu: skąd grube ogony rozkładu majątku. Łączy z tematem 57. |
+| 88. [LQ Control: Foundations](https://python.quantecon.org/lqcontrol.html) | głębiej | Sterowanie liniowo-kwadratowe (LQ control) i równanie Riccatiego. Narzędzie do tematów 89-100. |
+| 89. [Lagrangian for LQ Control](https://python.quantecon.org/lagrangian_lqdp.html) | normalnie | Ten sam problem przez lagranżian: dynamika stanu i zmiennej sprzężonej (costate), rozkład Schura. Mnożniki Lagrange'a: skrypt AM II, rozdz. 3.6, PDF s. 77. |
+| 90. [Eliminating Cross Products](https://python.quantecon.org/cross_product_trick.html) | szybko | Krótka sztuczka algebraiczna i dualność sterowania LQ z filtrem Kalmana. |
+
+### Maj 2029
+
+Dochód permanentny.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 91. [The Permanent Income Model](https://python.quantecon.org/perm_income.html) | głębiej | Model Halla: konsumpcja jako błądzenie losowe (random walk). Rozwija temat 21 z kursu 2. Mankiw, rozdz. 16.4-16.5, PDF s. 532-536. |
+| 92. [Permanent Income II: LQ Techniques](https://python.quantecon.org/perm_income_cons.html) | normalnie | Temat 91 rozwiązany metodami LQ. |
+| 93. [Robust Permanent Income and Pricing](https://python.quantecon.org/robust_permanent_income.html) | normalnie | Odporność (robustness) na błędy modelu i równoważność obserwacyjna z awersją do ryzyka; cena rynkowa ryzyka. |
+| 94. [Certainty Equivalence](https://python.quantecon.org/theil_1.html) | normalnie | Zasada pewności ekwiwalentnej (certainty equivalence) Theila i Simona. |
+
+### Czerwiec 2029
+
+Niepewność modelu i wygładzanie konsumpcji.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 95. [Certainty Equivalence and Model Uncertainty](https://python.quantecon.org/theil_2.html) | normalnie | Co z pewnością ekwiwalentną zostaje, gdy decydent nie ufa modelowi. |
+| 96. [The LQ Permanent Income Model](https://python.quantecon.org/lq_permanent_income.html) | normalnie | Standardowy model LQ dochodu permanentnego; same ćwiczenia, więc dobra powtórka 91-92. |
+| 97. [Consumption Smoothing with Incomplete and Complete Markets](https://python.quantecon.org/lq_bewley_complete_markets.html) | normalnie | Rynki niezupełne a zupełne (incomplete, complete markets): rozchodzenie się konsumpcji w przekroju. |
+| 98. [Robust Consumption Smoothing and Precautionary Savings](https://python.quantecon.org/lq_robust_smoothing.html) | normalnie | Oszczędności przezornościowe (precautionary savings) z odporności; prawdopodobieństwo błędu wykrycia. |
+
+### Lipiec 2029
+
+Koniec działu LQ i początek ograniczonej racjonalności.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 99. [A Robust LQ Bewley Model](https://python.quantecon.org/lq_robust_bewley.html) | normalnie | Gospodarka Bewleya z odpornymi agentami. |
+| 100. [Production Smoothing via Inventories](https://python.quantecon.org/lq_inventories.html) | normalnie | Firma wygładza produkcję zapasami; seria przykładów LQ. |
+| 101. [A Peculiar Definition of Bounded Rationality](https://python.quantecon.org/bounded_rationality.html) | normalnie | Oczekiwania racjonalne jako punkt stały i uczący się agenci, którzy do niego zmierzają. |
+| 102. [Adaptive Agents in an Overlapping Generations Monetary Economy](https://python.quantecon.org/olg_adaptive_money.html) | normalnie | Model OLG z pieniądzem z tematów 29 i 34 kursu 2, z adaptacyjnymi agentami; który stan stacjonarny wybiera uczenie. Wybrać ćwiczenia z 7. |
+
+### Sierpień 2029
+
+Uczenie się i sztuczni agenci.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 103. [Learning, Approximation, and Equilibrium Computation](https://python.quantecon.org/learning_approximation.html) | normalnie | Sparametryzowane oczekiwania (parameterized expectations): uczenie się jako metoda liczenia równowagi. |
+| 104. [Exchange Rate Indeterminacy, Learning, and Experiments](https://python.quantecon.org/exchange_rate_learning.html) | normalnie | Nieoznaczoność kursu walutowego, uczenie metodą Newtona i dane z eksperymentów laboratoryjnych. |
+| 105. [Networks, Genetic Algorithms, and Classifier Systems](https://python.quantecon.org/genetic_classifier.html) | normalnie | Perceptron, sieć Hopfielda, algorytm genetyczny i systemy klasyfikatorów. Perceptron: *The Elements of Statistical Learning*, rozdz. 4.5.1, PDF s. 149; Bishop, *PRML*, rozdz. 4.1.7, PDF s. 212. |
+| 106. [Money as a Medium of Exchange among Artificially Intelligent Agents](https://python.quantecon.org/marimon_mcgrattan_sargent.html) | normalnie | Model Kiyotakiego-Wrighta: czy sztuczni agenci sami wybiorą pieniądz. Najdłuższy artykuł kursu, więc 1-2 ćwiczenia. |
+
+### Wrzesień 2029
+
+Ograniczona racjonalność i początek krzywej Phillipsa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 107. [1993 Prospects for Bounded Rationality in Macroeconomics](https://python.quantecon.org/prospects_bounded_rationality.html) | szybko | Esej podsumowujący dział; przeczytać i podyskutować. |
+| 108. [The Rise and Fall of U.S. Inflation](https://python.quantecon.org/phillips_two_stories.html) | głębiej | Krzywa Phillipsa w danych i dwie interpretacje: triumf teorii czy szczęście; krytyka Lucasa (Lucas critique). Mankiw, rozdz. 14.2, PDF s. 457, i rozdz. 18.1 (krytyka Lucasa), PDF s. 575. |
+| 109. [The Credibility Problem](https://python.quantecon.org/phillips_credibility.html) | głębiej | Równowaga Nasha a Ramseya: problem niespójności czasowej (time inconsistency) polityki pieniężnej. Mankiw, rozdz. 18.2, PDF s. 580, i dodatek do rozdz. 18, PDF s. 590. |
+| 110. [Credible Government Policies](https://python.quantecon.org/phillips_credible_policies.html) | normalnie | Gra powtarzana, obiecane wartości (promised values) i metoda Abreu-Pearce'a-Stacchettiego. Gry powtarzane: Varian, rozdz. 28.5, PDF s. 555. |
+
+### Październik 2029
+
+Krzywa Phillipsa: oczekiwania i równowagi samopotwierdzające.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 111. [Adaptive Expectations and the Phelps Problem](https://python.quantecon.org/phillips_adaptive.html) | normalnie | Problem Phelpsa przy oczekiwaniach adaptacyjnych, ścieżki dezinflacji i wskaźnik poświęcenia (sacrifice ratio). Mankiw, rozdz. 14.2, PDF s. 457-465. |
+| 112. [Optimal Misspecified Beliefs](https://python.quantecon.org/phillips_misspecified.html) | normalnie | Przekonania optymalnie źle wyspecyfikowane w eksperymencie Bray. |
+| 113. [Self-Confirming Equilibria](https://python.quantecon.org/phillips_self_confirming.html) | głębiej | Równowaga samopotwierdzająca (self-confirming equilibrium) i E-stabilność. Pojęcie na resztę działu. |
+| 114. [Adaptive Learning and Escape Dynamics](https://python.quantecon.org/phillips_learning.html) | normalnie | Uczenie metodą najmniejszych kwadratów ze stałym wzmocnieniem (constant gain) i ucieczki od równowagi. |
+
+### Listopad 2029
+
+Ucieczki i ocena polityki.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 115. [Escaping Nash Inflation](https://python.quantecon.org/phillips_escaping_nash.html) | normalnie | Cho, Williams i Sargent: ucieczka od inflacji Nasha jako problem sterowania. |
+| 116. [Priors, Escapes, and Learning Cycles](https://python.quantecon.org/phillips_priors.html) | normalnie | Dryfujące przekonania śledzone filtrem Kalmana i cykle uczenia się. |
+| 117. [Econometric Policy Evaluation](https://python.quantecon.org/phillips_policy_evaluation.html) | normalnie | Wiarygodność, dane i rekomendacje: krytyka Lucasa w praktyce. Mankiw, rozdz. 18.1, PDF s. 575. |
+| 118. [Drifts and Volatilities](https://python.quantecon.org/phillips_drifts_volatilities.html) | normalnie | VAR ze zmiennymi współczynnikami i stochastyczną zmiennością (stochastic volatility): zła polityka czy pech. |
+
+### Grudzień 2029
+
+Koniec działu o krzywej Phillipsa i model Cassa-Koopmansa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 119. [Drifts and Volatilities after 2000](https://python.quantecon.org/phillips_drifts_volatilities_2.html) | szybko | Model z 118 na danych po 2000 roku; zanotować, co się zmieniło. |
+| 120. [The Lost Conquest: Fed Policy in the 2020s](https://python.quantecon.org/phillips_lost_conquest.html) | normalnie | Inflacja z lat 2020. przez pryzmat całego działu. |
+| 121. [Cass-Koopmans Model](https://python.quantecon.org/cass_koopmans_1.html) | głębiej | Problem planisty, metoda strzałów (shooting algorithm), własność autostrady (turnpike). Porównać ze złotą regułą Solowa: Mankiw, rozdz. 8.2, PDF s. 262. |
+| 122. [Cass-Koopmans Competitive Equilibrium](https://python.quantecon.org/cass_koopmans_2.html) | głębiej | Ta sama alokacja jako równowaga konkurencyjna; ceny Hicksa-Arrowa i krzywa dochodowości (yield curve). Równowaga ogólna z produkcją: Varian, rozdz. 32, PDF s. 635. |
+
+### Styczeń 2030
+
+Podatki we wzroście i model jeziora.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 123. [Cass-Koopmans Model with Distorting Taxes](https://python.quantecon.org/cass_fiscal.html) | normalnie | Podatki zniekształcające (distorting taxes) i warunek braku arbitrażu; ścieżki przejścia po zmianie polityki. |
+| 124. [Two-Country Model with Distorting Taxes](https://python.quantecon.org/cass_fiscal_2.html) | szybko | Rozszerzenie 123 na dwa kraje. |
+| 125. [A Lake Model of Employment and Unemployment](https://python.quantecon.org/lake_model.html) | szybko | Powtórka tematu 49 z kursu 2; nowa jest dynamika pojedynczego pracownika. Mankiw, rozdz. 7.1, PDF s. 223. |
+| 126. [Lake Model with an Endogenous Job Finding Rate](https://python.quantecon.org/endogenous_lake.html) | normalnie | Model jeziora połączony z modelem McCalla; wpływ zasiłku na bezrobocie. |
+| 127. [Rational Expectations Equilibrium](https://python.quantecon.org/rational_expectations.html) | głębiej | Równowaga z racjonalnymi oczekiwaniami (rational expectations equilibrium) i jej liczenie przez problem planisty. |
+
+### Luty 2030
+
+Inwestycje i szukanie w równowadze.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 128. [Investment Under Uncertainty](https://python.quantecon.org/lucas_prescott_investment.html) | normalnie | Model Lucasa-Prescotta: inwestycje gałęzi i rekurencyjna równowaga konkurencyjna. |
+| 129. [Equilibrium Search and Unemployment](https://python.quantecon.org/lucas_prescott_search.html) | normalnie | Model wysp Lucasa-Prescotta: szukanie pracy w równowadze całej gospodarki. Bardzo długi, wybrać ćwiczenia. |
+| 130. [Optimal Growth Under Uncertainty and Tobin's q](https://python.quantecon.org/optimal_growth_uncertainty.html) | normalnie | Model Brocka-Mirmana i nieodwracalne inwestycje. Mankiw, rozdz. 17.1 (q Tobina), PDF s. 556. |
+| 131. [Stability in Linear Rational Expectations Models](https://python.quantecon.org/re_with_feedback.html) | normalnie | Równania różnicowe rozwiązywane w przód i wstecz na modelu Cagana; brak ćwiczeń, więc własny eksperyment. |
+
+### Marzec 2030
+
+Gry dynamiczne i heterogeniczni agenci.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 132. [Markov Perfect Equilibrium](https://python.quantecon.org/markov_perf.html) | normalnie | Doskonała równowaga Markowa (Markov perfect equilibrium) w duopolu liniowo-kwadratowym. Oligopol i równowaga Cournota: Varian, rozdz. 27, PDF s. 523, zwłaszcza 27.6-27.8, PDF s. 535-537. |
+| 133. [Uncertainty Traps](https://python.quantecon.org/uncertainty_traps.html) | szybko | Pułapki niepewności: pesymizm hamuje inwestycje, a brak inwestycji utrzymuje pesymizm. |
+| 134. [The Aiyagari Model](https://python.quantecon.org/aiyagari.html) | głębiej | Model Aiyagariego: problem wahań dochodu z tematów 83-87 w równowadze ogólnej, stopa procentowa z rynku kapitału. |
+| 135. [The Aiyagari Model with Endogenous Grid Method](https://python.quantecon.org/aiyagari_egm.html) | normalnie | Temat 134 liczony EGM-em; porównać czasy i rozkład majątku. |
+| 136. [Transitions in an Overlapping Generations Model](https://python.quantecon.org/ak2.html) | normalnie | Model OLG Auerbacha-Kotlikoffa i ścieżki przejścia po zmianie polityki fiskalnej. |
+
+### Kwiecień 2030
+
+Pokolenia i ubezpieczenia społeczne.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 137. [A Long-Lived, Heterogeneous Agents, Overlapping Generations Model](https://python.quantecon.org/ak_aiyagari.html) | normalnie | Połączenie OLG z modelem Aiyagariego. |
+| 138. [Two Computations to Fund Social Security](https://python.quantecon.org/two_computation.html) | normalnie | Dwa sposoby sfinansowania systemu emerytalnego i ich koszty dla pokoleń. Długi, wybrać ćwiczenia. |
+| 139. [Social Security Trust Fund Depletion](https://python.quantecon.org/social_security_depletion.html) | normalnie | Wyczerpanie funduszu emerytalnego w USA: co zrobić i kto za to zapłaci. |
+| 140. [Linear Quadratic Mean Field Games](https://python.quantecon.org/lq_mean_field_games.html) | normalnie | Gry pola średniego (mean field games) w wersji LQ: wielu małych graczy i równanie Riccatiego równowagi. |
+
+### Maj 2030
+
+Wycena aktywów: podstawy i estymacja.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 141. [Linear Quadratic Mean Field Games: Extensions](https://python.quantecon.org/lq_mean_field_games_extensions.html) | szybko | Rozszerzenia 140; zanotować tylko, co nowego. |
+| 142. [Asset Pricing: Finite State Models](https://python.quantecon.org/markov_asset.html) | głębiej | Stochastyczny czynnik dyskontowy (stochastic discount factor) i wycena przy łańcuchu Markowa. Podstawa działu. Varian, rozdz. 13 (aktywa ryzykowne), PDF s. 262. |
+| 143. [Stochastic Consumption, Risk Aversion, and the Temporal Behavior of Asset Returns](https://python.quantecon.org/hansen_singleton_1983.html) | normalnie | Hansen i Singleton 1983: równanie Eulera przy rozkładzie log-normalnym i estymacja MLE. |
+| 144. [Estimating Euler Equations by Generalized Method of Moments](https://python.quantecon.org/hansen_singleton_1982.html) | głębiej | Uogólniona metoda momentów (GMM): warunki momentów, instrumenty, asymptotyka. Rozwija metodę momentów z kursu 2. |
+
+### Czerwiec 2030
+
+Bańki i uczenie się na rynkach.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 145. [Competitive Equilibria with Arrow Securities](https://python.quantecon.org/ge_arrow.html) | normalnie | Papiery Arrowa (Arrow securities) i rekurencyjna równowaga konkurencyjna. Konsumpcja warunkowa (contingent consumption): Varian, rozdz. 12.1, PDF s. 243. |
+| 146. [Heterogeneous Beliefs and Bubbles](https://python.quantecon.org/harrison_kreps.html) | normalnie | Model Harrisona-Krepsa: bańka z różnicy przekonań i opcji odsprzedaży. Varian, rozdz. 11.6, PDF s. 234. |
+| 147. [Speculative Behavior with Bayesian Learning](https://python.quantecon.org/morris_learn.html) | normalnie | Temat 146 z inwestorami, którzy uczą się po bayesowsku (Morris). |
+| 148. [Rational Learning and Rational Expectations](https://python.quantecon.org/rational_learning_re.html) | normalnie | Kiedy racjonalne uczenie się prowadzi do racjonalnych oczekiwań. |
+
+### Lipiec 2030
+
+Uczenie się w modelach samoodnoszących się i struktura terminowa.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 149. [Least Squares Learning in Self-Referential Models](https://python.quantecon.org/ls_learning.html) | normalnie | Dlaczego granicę uczenia opisuje równanie różniczkowe; pięć przykładów, w tym model pajęczyny z kursu 2. |
+| 150. [Internal Rationality and Imperfect Market Knowledge](https://python.quantecon.org/adam_marcet.html) | normalnie | Adam i Marcet: racjonalni inwestorzy, którzy nie znają cen równowagi. |
+| 151. [Affine Models of Asset Prices](https://python.quantecon.org/affine_risk_prices.html) | normalnie | Modele afiniczne, struktura terminowa stóp procentowych (term structure), premie za ryzyko i miara neutralna względem ryzyka. |
+| 152. [The Recovery Theorem](https://python.quantecon.org/ross_recovery.html) | normalnie | Twierdzenie Rossa: czy z cen opcji da się odzyskać prawdziwe prawdopodobieństwa. |
+
+### Sierpień 2030
+
+Ryzyko długookresowe i dane panelowe.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 153. [Long-term Risk: An Operator Approach](https://python.quantecon.org/long_run_risk_operator.html) | normalnie | Funkcjonały multiplikatywne i funkcje własne Perrona-Frobeniusa (temat 47 kursu 2) w wycenie ryzyka długookresowego. |
+| 154. [Misspecified Recovery](https://python.quantecon.org/misspecified_recovery.html) | normalnie | Dlaczego twierdzenie z 152 zawodzi: składowa martyngałowa. |
+| 155. [Pandas for Panel Data](https://python.quantecon.org/pandas_panel.html) | szybko | Ten sam artykuł co temat 18 kursu 1: uruchomić notatnik, przejrzeć różnice. |
+| 156. [Linear Regression in Python](https://python.quantecon.org/ols.html) | szybko | Powtórka tematu 12 z kursu 2; nowa jest endogeniczność i zmienne instrumentalne (instrumental variables) w `linearmodels`. Bingham i Fry, rozdz. 3.1-3.3, PDF s. 75; *The Elements of Statistical Learning*, rozdz. 3.2, PDF s. 63. |
+| 157. [Maximum Likelihood Estimation](https://python.quantecon.org/mle.html) | szybko | Powtórka tematu 13 z kursu 2; nowa jest regresja Poissona i `statsmodels`. Regresja Poissona: Bingham i Fry, rozdz. 8.4, PDF s. 205; *The Elements of Statistical Learning*, rozdz. 8.2.2, PDF s. 284. |
+
+### Wrzesień 2030
+
+Empiria bezrobocia i pieniądza, aukcje.
+
+| Temat | Tryb | Na czym się skupić |
+|---|---|---|
+| 158. [A Linear Model of Unemployment](https://python.quantecon.org/unemployment_linear.html) | normalnie | Stopa naturalna a histereza (hysteresis) na danych z USA. Mankiw, rozdz. 14.2, PDF s. 468. |
+| 159. [Unemployment Dynamics with Asymmetric Shocks](https://python.quantecon.org/unemployment_shocks.html) | normalnie | Asymetryczne szoki, estymacja bayesowska i porównanie modeli przez walidację krzyżową (cross-validation). *The Elements of Statistical Learning*, rozdz. 7.10, PDF s. 260. |
+| 160. [Two Illustrations of the Quantity Theory of Money](https://python.quantecon.org/sargent_surico.html) | normalnie | Średnie ruchome Lucasa i ich krytyka: kiedy ilościową teorię pieniądza widać w danych. Mankiw, rozdz. 5.1, PDF s. 145. |
+| 161. [First-Price and Second-Price Auctions](https://python.quantecon.org/two_auctions.html) | normalnie | Aukcje pierwszej i drugiej ceny, równoważność przychodów (revenue equivalence). Varian, rozdz. 17, PDF s. 341. |
+| 162. [Multiple Good Allocation Mechanisms](https://python.quantecon.org/house_auction.html) | normalnie | Aukcja rosnąca dla wielu dóbr a planista; zamknięcie kursu. Projekt aukcji: Varian, rozdz. 17.2, PDF s. 343. |
+
+### Pakiety
+
+Większość pakietów dodamy już w kursach 1 i 2. Nowe dochodzą przy tematach:
+
+| Temat | Pakiety |
+|---|---|
+| 8 | `prettytable` |
+| 14 | `tabulate` |
+| 15 | `kaleido` (do `plotly` z kursu 2) |
+| 18 | `numpyro`, `arviz` |
+| 19 | `pymc` |
+| 49 | `pot` (importowany jako `ot`) |
+| 53 | `scikit-learn` |
+| 73 | `interpolation` |
+| 156 | `linearmodels` |
+
+- Wszystkie się instalują i importują na Pythonie 3.14 w Windows (sprawdzone 15 grudnia 2026).
+- `pymc` bez kompilatora C++ działa w wolniejszym trybie. Dotyczy tylko tematu 19, a ten sam model liczy tam też NumPyro.
+- `arviz` jest już w wersji 1.x, a artykuły mogą używać starszego interfejsu. Jeśli coś nie zadziała, poprawimy to w notatniku.
+- Temat 162 przypina `prettytable<3.18`, a my mamy nowszą. Sprawdzimy przy tym temacie, czy to przeszkadza.
+- Tematy 57, 108, 117-120, 143-144 i 155-160 pobierają dane z sieci, więc wyniki mogą się różnić od tych w artykule.
+- JAX liczy u nas na procesorze, więc tematy z JAX-em (m.in. 65-72, 82-87, 134-138) będą wolniejsze niż w artykułach.
+
+### Gdy zabraknie czasu
+
+- Kurs 3 zaczyna się dopiero po skończeniu kursu 2. Jeśli kurs 2 się przedłuży, przesuwamy cały harmonogram.
+- Najpierw skracamy 9, 12, 17, 90, 107, 119, 124, 141 i 155. Tematów 5, 13, 22, 54, 59, 65, 77, 81, 88, 91, 121, 127, 134 i 142 nie skracamy.
+- Dział „Information Geometry” (39-48) jest najbardziej specjalistyczny w kursie. Jeśli okaże się za daleki od Twoich celów, to pierwszy kandydat, żeby przejść go w całości szybko.
+- Punkty kontrolne: koniec marca 2028 przy temacie 29, koniec września 2028 przy 53, koniec marca 2029 przy 85, koniec września 2029 przy 110, koniec marca 2030 przy 136. Przy wyraźnym opóźnieniu ustalamy wspólnie, co skrócić albo przesunąć.
+
+### Kurs uznajemy za skończony, gdy
+
+- wszystkie 162 tematy mają plik TOPIC ze skrótem dyskusji i notatnik, który wykonuje się od początku do końca,
+- potrafisz zapisać prosty problem decyzyjny (np. McCalla albo jedzenia ciastka) jako równanie Bellmana, rozwiązać go iteracją funkcji wartości i wyjaśnić, dlaczego ta iteracja jest zbieżna,
+- potrafisz zapisać model w postaci przestrzeni stanów i użyć filtra Kalmana do śledzenia ukrytej zmiennej,
+- potrafisz wyjaśnić, jak w modelu Aiyagariego powstaje równowaga i czym różni się od modelu z agentem reprezentatywnym,
+- potrafisz wyjaśnić, czym jest proces ilorazu wiarygodności i jak z niego wynika uczenie się po bayesowsku.
